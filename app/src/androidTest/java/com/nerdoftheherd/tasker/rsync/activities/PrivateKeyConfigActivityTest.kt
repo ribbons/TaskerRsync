@@ -1,5 +1,5 @@
 /*
- * Copyright © 2021-2025 Matt Robinson
+ * Copyright © 2021-2026 Matt Robinson
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -33,7 +33,7 @@ class PrivateKeyConfigActivityTest {
 
     @Test
     fun defaultKeyType() {
-        onView(withId(R.id.key_type)).check(matches(withSpinnerText("Ed25519")))
+        onView(withId(R.id.key_type)).check(matches(withSpinnerText("ECDSA")))
     }
 
     @Test

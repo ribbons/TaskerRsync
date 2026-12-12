@@ -1,5 +1,5 @@
 /*
- * Copyright © 2021-2023 Matt Robinson
+ * Copyright © 2021-2026 Matt Robinson
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -14,9 +14,9 @@ class PrivateKeyConfig
     @JvmOverloads
     constructor(
         @field:TaskerInputField("keytype", labelResIdName = "key_type")
-        var keyType: String = "Ed25519",
+        var keyType: String = "ECDSA",
         @field:TaskerInputField("keysize", labelResIdName = "key_size")
-        var keySize: Int = 256,
+        var keySize: Int = 384,
         @field:TaskerInputField("overwrite", labelResIdName = "overwrite_key")
         var overwrite: Boolean = false,
     )
