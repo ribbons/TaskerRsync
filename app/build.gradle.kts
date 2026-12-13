@@ -15,7 +15,7 @@ dependencyLocking {
 plugins {
     id("com.android.application")
     id("kotlin-parcelize")
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("plugin.serialization") version "2.5.0"
 }
 
 fun gitVersionCode(): Int {
