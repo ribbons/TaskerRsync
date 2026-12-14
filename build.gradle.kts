@@ -20,7 +20,7 @@ dependencyLocking {
 }
 
 plugins {
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
 }
 
 allprojects {
