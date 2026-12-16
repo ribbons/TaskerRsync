@@ -27,6 +27,7 @@ updates:
       semver-minor-days: 9
       semver-major-days: 11
       exclude:
+        - com.android.tools.build:gradle
         - com.nerdoftheherd:android-*
     labels:
       - dependencies
