@@ -62,7 +62,7 @@ class PublicKeyRunner : TaskerPluginRunnerActionNoInput<PublicKeyOutput>() {
         val scanner = Scanner(handler.stdout.toString())
         val pubkey =
             scanner.findWithinHorizon(
-                "(?<=\n)ssh-[a-z0-9]+ [a-zA-Z0-9+/]+={0,2} ",
+                "(?<=\n)(?:ssh-[a-z0-9]+|ecdsa-sha2-nistp(?:256|384|521)) [a-zA-Z0-9+/]+={0,2} ",
                 0,
             )
 
