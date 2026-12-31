@@ -60,7 +60,7 @@ android {
 
     defaultConfig {
         applicationId = "com.nerdoftheherd.tasker.rsync"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionCode = gitVersionCode()
         versionName = gitVersionName()
