@@ -104,7 +104,7 @@ class TestUtils {
                             android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
                         )
                 }
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            } else {
                 val uiAutomation =
                     InstrumentationRegistry
                         .getInstrumentation()
@@ -134,51 +134,6 @@ class TestUtils {
                     context.packageName,
                     android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
                     Process.myUserHandle(),
-                )
-            } else {
-                val uiAutomation =
-                    InstrumentationRegistry
-                        .getInstrumentation()
-                        .uiAutomation
-
-                val uiacField =
-                    uiAutomation::class.java.getDeclaredField(
-                        "mUiAutomationConnection",
-                    )
-
-                uiacField.isAccessible = true
-
-                val handle = Process.myUserHandle()
-                val getIdentifier =
-                    handle::class.java.getMethod("getIdentifier")
-
-                val updatePerm =
-                    Class
-                        .forName(
-                            "android.app.IUiAutomationConnection",
-                        ).getMethod(
-                            if (enabled) {
-                                "grantRuntimePermission"
-                            } else {
-                                "revokeRuntimePermission"
-                            },
-                            String::class.java,
-                            String::class.java,
-                            Integer.TYPE,
-                        )
-
-                updatePerm.invoke(
-                    uiacField.get(uiAutomation),
-                    context.packageName,
-                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                    getIdentifier.invoke(handle),
-                )
-
-                updatePerm.invoke(
-                    uiacField.get(uiAutomation),
-                    context.packageName,
-                    android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                    getIdentifier.invoke(handle),
                 )
             }
         }
