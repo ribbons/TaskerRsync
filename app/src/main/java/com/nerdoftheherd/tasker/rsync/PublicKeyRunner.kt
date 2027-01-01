@@ -1,5 +1,5 @@
 /*
- * Copyright © 2021-2025 Matt Robinson
+ * Copyright © 2021-2027 Matt Robinson
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -62,7 +62,7 @@ class PublicKeyRunner : TaskerPluginRunnerActionNoInput<PublicKeyOutput>() {
         val scanner = Scanner(handler.stdout.toString())
         val pubkey =
             scanner.findWithinHorizon(
-                "(?<=\n)ssh-[a-z0-9]+ [a-zA-Z0-9+/]+={0,2} ",
+                "(?<=\n)(?:ssh|ecdsa-sha2)-[a-z0-9]+ [a-zA-Z0-9+/]+={0,2} ",
                 0,
             )
 
