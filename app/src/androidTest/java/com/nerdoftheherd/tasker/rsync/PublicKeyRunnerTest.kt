@@ -1,5 +1,5 @@
 /*
- * Copyright © 2021-2024 Matt Robinson
+ * Copyright © 2021-2027 Matt Robinson
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -40,7 +40,10 @@ class PublicKeyRunnerTest {
     @Test
     fun errorFromFailure() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        File(context.filesDir, "id_dropbear").createNewFile()
+        with(File(context.filesDir, "id_dropbear")) {
+            delete()
+            createNewFile()
+        }
 
         val output = PublicKeyRunner().run(context, TaskerInput(Unit))
         assertFalse(output.success)
